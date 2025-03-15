@@ -1,0 +1,23 @@
+# Config for processing AISHELL-1/2
+
+sample_rate: 16000
+
+segmenter:
+  method: fixed
+  segment_sec: 8.0
+  overlap_sec: 0.5
+  min_segment_sec: 1.5
+
+normalizer:
+  target_db: -23.0
+  highpass_freq: 70.0
+
+filter:
+  min_duration: 1.5
+  max_duration: 20.0
+
+features:
+  mel:
+    n_fft: 512
+    hop_length: 160
+    n_mels: 80

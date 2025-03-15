@@ -1,0 +1,25 @@
+# SpeechDataForge default configuration
+
+sample_rate: 16000
+
+segmenter:
+  method: fixed
+  segment_sec: 10.0
+  overlap_sec: 0.0
+  min_segment_sec: 1.0
+
+normalizer:
+  target_db: -23.0
+  highpass_freq: 70.0
+
+filter:
+  min_duration: 1.0
+  max_duration: 30.0
+  min_rms: 0.001
+  max_rms: 0.99
+
+features:
+  mel:
+    n_fft: 400
+    hop_length: 160
+    n_mels: 80

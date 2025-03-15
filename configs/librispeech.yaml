@@ -1,0 +1,26 @@
+# Config for processing LibriSpeech
+
+sample_rate: 16000
+
+segmenter:
+  method: vad
+  vad_method: energy
+  max_segment_sec: 15.0
+  min_segment_sec: 2.0
+
+normalizer:
+  target_db: -20.0
+  highpass_freq: 80.0
+
+filter:
+  min_duration: 2.0
+  max_duration: 15.0
+
+features:
+  mel:
+    n_fft: 400
+    hop_length: 160
+    n_mels: 80
+  hubert:
+    model_name: facebook/hubert-base-ls960
+    layer: -1
