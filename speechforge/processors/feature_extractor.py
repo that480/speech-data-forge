@@ -160,7 +160,51 @@ def create_extractor(name: str, **kwargs):
         "mel": MelExtractor,
         "hubert": HubertExtractor,
         "whisper": WhisperExtractor,
+        "wavlm": WavLMExtractor,
     }
     if name not in extractors:
         raise ValueError(f"Unknown extractor: {name}. Choose from {list(extractors.keys())}")
     return extractors[name](**kwargs)
+
+
+class WavLMExtractor:
+    """Extract features from WavLM model."""
+
+    def __init__(
+        self,
+        model_name: str = "microsoft/wavlm-base-plus",
+        layer: int = -1,
+        device: str = "cpu",
+    ):
+        self.model_name = model_name
+        self.layer = layer
+        self.device = device
+        self._model = None
+        self._processor = None
+
+    def _load(self):
+        if self._model is not None:
+            return
+        from transformers import WavLMModel, Wav2Vec2FeatureExtractor
+        self._processor = Wav2Vec2FeatureExtractor.from_pretrained(self.model_name)
+        self._model = WavLMModel.from_pretrained(self.model_name)
+        self._model.eval().to(self.device)
+
+    @torch.no_grad()
+    def extract(self, waveform: torch.Tensor) -> torch.Tensor:
+        """Extract WavLM features."""
+        self._load()
+        if waveform.dim() > 1:
+            waveform = waveform.squeeze(0)
+
+        inputs = self._processor(
+            waveform.numpy(),
+            sampling_rate=16000,
+            return_tensors="pt",
+        )
+        inputs = {k: v.to(self.device) for k, v in inputs.items()}
+
+        outputs = self._model(**inputs, output_hidden_states=True)
+        if self.layer == -1:
+            return outputs.last_hidden_state
+        return outputs.hidden_states[self.layer]
