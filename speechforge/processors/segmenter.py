@@ -80,8 +80,9 @@ class VADSegmenter:
         max_segment_sec: float = 30.0,
         min_segment_sec: float = 1.0,
         sr: int = 16000,
-        **vad_kwargs,
+        vad_kwargs: dict = None,
     ):
+        vad_kwargs = vad_kwargs or {}
         self.vad = create_vad(vad_method, sr=sr, **vad_kwargs)
         self.max_samples = int(max_segment_sec * sr)
         self.min_samples = int(min_segment_sec * sr)
