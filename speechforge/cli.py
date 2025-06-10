@@ -37,6 +37,11 @@ def main():
     info = subparsers.add_parser("info", help="Show manifest info")
     info.add_argument("manifest", help="Path to manifest file")
 
+    # stats command
+    stats_parser = subparsers.add_parser("stats", help="Compute dataset statistics")
+    stats_parser.add_argument("manifest", help="Path to manifest file")
+    stats_parser.add_argument("-o", "--output", help="Save stats to JSON file")
+
     args = parser.parse_args()
 
     if args.command is None:
@@ -62,6 +67,16 @@ def main():
         print(f"  Files processed: {stats['total_files']}")
         print(f"  Segments created: {stats['total_segments']}")
         print(f"  Files skipped:    {stats['skipped_files']}")
+
+    elif args.command == "stats":
+        from .utils.stats import compute_dataset_stats, print_stats
+        import json
+        stats = compute_dataset_stats(args.manifest)
+        print_stats(stats)
+        if args.output:
+            with open(args.output, "w") as f:
+                json.dump(stats, f, indent=2)
+            print(f"\nStats saved to {args.output}")
 
     elif args.command == "info":
         from .io.manifest import read_manifest

@@ -14,6 +14,7 @@ from .processors.feature_extractor import create_extractor
 from .processors.metadata import MetadataCollector, SegmentMeta
 from .io.shard_writer import ShardWriter
 from .io.manifest import write_manifest
+from .processors.parallel import parallel_map
 
 import numpy as np
 
