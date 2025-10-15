@@ -1,0 +1,27 @@
+# Config for WenetSpeech (Chinese speech)
+
+sample_rate: 16000
+
+segmenter:
+  method: vad
+  vad_method: silero
+  max_segment_sec: 20.0
+  min_segment_sec: 2.0
+
+normalizer:
+  target_db: -23.0
+  highpass_freq: 60.0
+
+filter:
+  min_duration: 2.0
+  max_duration: 20.0
+  min_rms: 0.002
+
+features:
+  mel:
+    n_fft: 512
+    hop_length: 160
+    n_mels: 80
+  hubert:
+    model_name: TencentGameMate/chinese-hubert-base
+    layer: 9
