@@ -85,6 +85,7 @@ class ForgeDataPipeline:
         extensions: List[str] = None,
         use_shards: bool = True,
         shard_size: int = 1000,
+        num_workers: int = 1,
     ):
         """Process all audio files in a directory."""
         if extensions is None:
