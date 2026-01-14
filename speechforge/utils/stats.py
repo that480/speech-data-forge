@@ -57,7 +57,7 @@ def compute_dataset_stats(manifest_path: str) -> Dict[str, Any]:
 
 def print_stats(stats: Dict[str, Any]):
     """Pretty print dataset statistics."""
-    print(f"Dataset Statistics")
+    print(f"\nDataset Statistics")
     print(f"{'='*50}")
     print(f"  Segments:      {stats['num_segments']:,}")
     print(f"  Source files:  {stats.get('num_source_files', 'N/A'):,}")
